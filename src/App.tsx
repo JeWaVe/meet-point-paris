@@ -1,14 +1,18 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import LandingPage from './components/LandingPage';
-import CityView from './components/CityView';
-import LegalNotice from './components/LegalNotice';
-import { TransitGraph } from './utils/transitGraph';
+import type { TransitGraph } from './utils/transitGraph';
 import { getCityBySlug } from './data/cities';
 import type { CityDef } from './data/cities';
 import { useI18n } from './i18n/context';
 import { pageTitle } from './seo/data';
 
 const DEFAULT_CITY = 'paris';
+
+// Code-split: the landing page doesn't need Leaflet / the routing engine.
+// City pages also modulepreload these chunks from their static HTML (vite.config.ts).
+const loadCityView = () => import('./components/CityView');
+const CityView = lazy(loadCityView);
+const LegalNotice = lazy(() => import('./components/LegalNotice'));
 
 function parseRoute(): { slug: string | null } {
   // Handle GitHub Pages 404.html SPA redirect
@@ -55,7 +59,9 @@ function App() {
     let cancelled = false;
     setLoading(true);
     setGraph(null);
-    city.load().then(data => {
+    // Fetch the city view chunk in parallel with the city data
+    loadCityView();
+    Promise.all([city.load(), import('./utils/transitGraph')]).then(([data, { TransitGraph }]) => {
       if (cancelled) return;
       setGraph(new TransitGraph(data));
       setLoading(false);
@@ -100,9 +106,18 @@ function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const spinner = (
+    <div className="h-full flex items-center justify-center bg-gray-900 text-white">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+        <p>{t.loadingTransit}</p>
+      </div>
+    </div>
+  );
+
   // Legal notice page
   if (showLegal) {
-    return <LegalNotice onBack={navigateHome} />;
+    return <Suspense fallback={null}><LegalNotice onBack={navigateHome} /></Suspense>;
   }
 
   // Landing page
@@ -111,18 +126,13 @@ function App() {
   }
 
   // Loading city data
-  if (loading || !graph) {
-    return (
-      <div className="h-full flex items-center justify-center bg-gray-900 text-white">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-          <p>{t.loadingTransit}</p>
-        </div>
-      </div>
-    );
-  }
+  if (loading || !graph) return spinner;
 
-  return <CityView key={city.slug} city={city} graph={graph} onBack={navigateHome} onLegal={navigateToLegal} />;
+  return (
+    <Suspense fallback={spinner}>
+      <CityView key={city.slug} city={city} graph={graph} onBack={navigateHome} onLegal={navigateToLegal} />
+    </Suspense>
+  );
 }
 
 export default App;

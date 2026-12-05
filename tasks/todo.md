@@ -56,3 +56,46 @@
 - Build OK ; lint : les 5 mêmes erreurs qu'avant, aucune nouvelle.
 - `dist/` : toutes les URL canoniques, sitemap, fil d'Ariane et liens internes finissent par `/`. JSON-LD parsé sans erreur.
 - Playwright : accueil → Paris donne `/paris/` ; avec des points, `/paris/#p=…` ; l'ancien lien `/paris#p=…` arrive sur `/paris/` avec le hash conservé ; retour arrière OK ; titres OK ; aucune erreur.
+
+---
+
+# Performance de `/london/` (rapport PageSpeed mobile, 2026-12-05)
+
+## Diagnostic
+- **LCP = une tuile CARTO.** Elle arrive en bout de chaîne : HTML → `index.js` (134 KiB) → exécution React → chunks de la ville → Leaflet → tuiles.
+  Aucun preconnect. Les tuiles sont réparties sur 3 sous-domaines `a/b/c.basemaps.cartocdn.com`, soit 3 connexions TLS à ouvrir.
+  Vérifié : `basemaps.cartocdn.com` répond en HTTP/2, donc un seul hôte suffit.
+- **Chaîne critique de 1 082 ms** : `stations`, `lines`, `gtfs-times` et `amenities` ne sont découverts qu'une fois `index.js` exécuté.
+- **63 KiB de JS inutilisé sur 133 KiB** : un seul bundle contient la landing, la vue ville, Leaflet, `leaflet.heat` et le graphe.
+- **Cache TTL de 10 min** : imposé par GitHub Pages, qui ne permet pas de définir des en-têtes. **Hors de portée** sans changer d'hébergeur ou ajouter un CDN devant (Cloudflare, par exemple).
+- **Images des tuiles** (PNG @2x) : servies par CARTO, le format est imposé ; le @2x est voulu pour les écrans retina. **Hors de portée.**
+- **CSS bloquant** (13 KiB, environ 150 ms) : il sert justement à afficher le contenu statique. Gain faible, je le laisse.
+
+## Plan
+- [x] **P1. Tuiles sur un seul hôte + preconnect** : URL `https://basemaps.cartocdn.com/...` sans `{s}` (`MapView.tsx`) ;
+      `<link rel="preconnect" href="https://basemaps.cartocdn.com">` et `dns-prefetch` pour `gateway.umami.is` (`index.html`).
+- [x] **P2. `modulepreload` des données de la ville** : activer `build.manifest`. Dans `closeBundle`, lire `dist/.vite/manifest.json` et injecter dans `/{slug}/index.html`
+      les `<link rel="modulepreload">` des chunks `stations`, `lines`, `gtfs-times` de la ville, ainsi que le chunk de la vue ville (cf. P3).
+      Ils se téléchargent alors en parallèle de `index.js`, ce qui supprime un étage de la chaîne.
+- [x] **P3. Découpage du bundle** : `React.lazy` pour `CityView` (Leaflet, `leaflet.heat`, heatmap) et pour `LegalNotice`.
+      `TransitGraph` passe en import dynamique, chargé avec les données de la ville.
+      La home ne charge plus Leaflet ; la page ville précharge son chunk via P2.
+- [x] **P4. `amenities` différé** (`requestIdleCallback`) : ces données ne servent qu'au calcul, pas au premier affichage.
+- [x] **Vérification** : comparer les tailles du bundle avant et après ; Lighthouse mobile en local (preview) sur `/london/`, avant et après (LCP, TBT, JS inutilisé) ;
+      Playwright pour vérifier que la navigation, le calcul et le partage fonctionnent toujours.
+
+## Review (performance)
+Lighthouse mobile en local (`vite preview`, médiane de 3 runs) :
+
+| Page | Score | Speed Index | TBT | Chaîne critique | JS inutilisé |
+|---|---|---|---|---|---|
+| `/london/` avant | 92 | 3 813 ms | 294 ms | 3 017 ms | 63 KiB |
+| `/london/` après | 95 | 2 128 ms | 254 ms | 948 ms | 57 KiB |
+| `/` avant | 100 | 919 ms | 32 ms | 1 446 ms | 84 KiB |
+| `/` après | 100 | 758 ms | 0 ms | 946 ms | 31 KiB |
+
+- Bundle d'entrée : 135 → 70 KiB gzip. `CityView` (62 KiB), `transitGraph` et les données de la ville sont préchargés en `modulepreload` sur les pages ville.
+- Playwright : la home ne charge pas le chunk carte ; les tuiles viennent d'un seul hôte ; `amenities` est chargé en idle ;
+  le calcul donne 2 itinéraires ; le lien partagé (y compris sans slash) relance le calcul automatiquement ; `/legal/` OK ; aucune erreur.
+- Lint : 4 erreurs, toutes préexistantes (5 avant ; une erreur d'`App.tsx` a disparu avec la réécriture).
+- Hors de portée : TTL de cache de 10 min (GitHub Pages), format des tuiles (CARTO), CSS bloquant (13 KiB).

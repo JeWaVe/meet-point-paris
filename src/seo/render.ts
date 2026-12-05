@@ -390,14 +390,17 @@ const HTML_LANG_RE = /<html lang="[^"]*">/;
 const HEAD_RE = /<!--seo:head-->[\s\S]*?<!--\/seo:head-->/;
 const BODY_RE = /<!--seo:body-->[\s\S]*?<!--\/seo:body-->/;
 
-/** Fill the seo:head / seo:body marker blocks (and <html lang>) of index.html for the given page. */
-export function renderPage(html: string, p: PageSeo): string {
+/**
+ * Fill the seo:head / seo:body marker blocks (and <html lang>) of index.html for the given page.
+ * `extraHead`: additional head tags (e.g. preconnect / modulepreload hints).
+ */
+export function renderPage(html: string, p: PageSeo, extraHead: string[] = []): string {
   if (!HTML_LANG_RE.test(html) || !HEAD_RE.test(html) || !BODY_RE.test(html)) {
     throw new Error('index.html is missing <html lang> or <!--seo:head--> / <!--seo:body--> markers');
   }
   return html
     .replace(HTML_LANG_RE, `<html lang="${p.lang}">`)
-    .replace(HEAD_RE, () => `<!--seo:head-->\n    ${headHtml(p)}\n    <!--/seo:head-->`)
+    .replace(HEAD_RE, () => `<!--seo:head-->\n    ${[...extraHead, headHtml(p)].join('\n    ')}\n    <!--/seo:head-->`)
     .replace(BODY_RE, () => `<!--seo:body-->${p.body}<!--/seo:body-->`);
 }
 

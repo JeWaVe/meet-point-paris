@@ -257,7 +257,8 @@ export default function MapView({ points, heatmapResult, candidates, activeCandi
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`}
+        // Single host over HTTP/2 (no a/b/c sharding): one connection, preconnected in index.html
+        url={`https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`}
       />
 
       <MapClickHandler onClick={onMapClick} />

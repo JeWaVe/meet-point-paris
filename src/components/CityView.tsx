@@ -69,9 +69,24 @@ export default function CityView({ city, graph, onBack, onLegal }: Props) {
   const [flyTo, setFlyTo] = useState<[number, number] | null>(null);
   const [amenityGrid, setAmenityGrid] = useState<AmenityGrid | null>(null);
 
-  // Load amenity data (non-blocking)
+  // Load amenity data (only used when computing): off the critical path, once the
+  // browser is idle, unless points came from a shared URL and a compute is imminent.
   useEffect(() => {
-    city.loadAmenities().then(m => setAmenityGrid(m.amenityGrid)).catch(() => {});
+    let cancelled = false;
+    const load = () => {
+      city.loadAmenities().then(m => { if (!cancelled) setAmenityGrid(m.amenityGrid); }).catch(() => {});
+    };
+    if (window.location.hash.startsWith('#p=')) {
+      load();
+      return () => { cancelled = true; };
+    }
+    // requestIdleCallback is missing in older Safari
+    const hasIdle = 'requestIdleCallback' in window;
+    const id = hasIdle ? window.requestIdleCallback(load, { timeout: 3000 }) : window.setTimeout(load, 1000);
+    return () => {
+      cancelled = true;
+      if (hasIdle) window.cancelIdleCallback(id); else window.clearTimeout(id);
+    };
   }, [city]);
 
   // Update URL hash when points change (use replaceState to avoid popstate triggers)
