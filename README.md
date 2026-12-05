@@ -22,7 +22,7 @@ Each city has its own lazy-loaded data bundle (stations, lines, GTFS times), so 
 
 ## Features
 
-- **Multi-city support** — Landing page with city picker, path-based routing (`/paris`, `/toulouse`, `/lyon`, `/london`, `/berlin`, `/new-york`)
+- **Multi-city support** — Landing page with city picker, path-based routing (`/paris/`, `/toulouse/`, `/lyon/`, `/london/`, `/berlin/`, `/new-york/`; trailing slash is canonical since GitHub Pages 301-redirects `/paris` to `/paris/`)
 - **Interactive map** — Click on the map or search addresses to add departure points
 - **Real GTFS travel times** — Inter-station times and transfer durations extracted from official GTFS datasets, with realistic dwell time, boarding penalty, and transfer wait times
 - **Line-aware routing** — Expanded graph where each node is a (station, line) pair, so line switches at shared stations incur a realistic transfer cost. Precomputed all-pairs shortest paths with spatial index for fast nearest-station lookup

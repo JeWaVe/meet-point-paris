@@ -77,9 +77,9 @@ export default function CityView({ city, graph, onBack, onLegal }: Props) {
   // Update URL hash when points change (use replaceState to avoid popstate triggers)
   useEffect(() => {
     if (points.length > 0) {
-      history.replaceState(null, '', `/${city.slug}#p=${encodePoints(points)}`);
+      history.replaceState(null, '', `/${city.slug}/#p=${encodePoints(points)}`);
     } else {
-      const path = `/${city.slug}`;
+      const path = `/${city.slug}/`;
       if (window.location.pathname !== path || window.location.hash) {
         history.replaceState(null, '', path);
       }
@@ -87,7 +87,7 @@ export default function CityView({ city, graph, onBack, onLegal }: Props) {
   }, [points, city.slug]);
 
   const getShareUrl = useCallback(() => {
-    const base = `${window.location.origin}/${city.slug}`;
+    const base = `${window.location.origin}/${city.slug}/`;
     if (points.length === 0) return base;
     return `${base}#p=${encodePoints(points)}`;
   }, [points, city.slug]);

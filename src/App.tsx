@@ -66,7 +66,7 @@ function App() {
   const navigateToCity = useCallback((c: CityDef) => {
     setCitySlug(c.slug);
     setCity(c);
-    history.pushState(null, '', `/${c.slug}`);
+    history.pushState(null, '', `/${c.slug}/`);
   }, []);
 
   const navigateHome = useCallback(() => {
@@ -80,7 +80,7 @@ function App() {
 
   const navigateToLegal = useCallback(() => {
     setShowLegal(true);
-    history.pushState(null, '', '/legal');
+    history.pushState(null, '', '/legal/');
   }, []);
 
   // Keep the tab title in sync with client-side navigation
