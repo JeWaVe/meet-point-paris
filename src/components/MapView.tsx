@@ -16,6 +16,8 @@ import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 
 L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl });
 
+const CARTO_KEY = import.meta.env.VITE_CARTO_KEY as string;
+
 const userIcons: L.DivIcon[] = [];
 function getUserIcon(index: number): L.DivIcon {
   if (!userIcons[index]) {
@@ -255,7 +257,7 @@ export default function MapView({ points, heatmapResult, candidates, activeCandi
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`}
       />
 
       <MapClickHandler onClick={onMapClick} />
