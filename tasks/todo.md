@@ -99,3 +99,17 @@ Lighthouse mobile en local (`vite preview`, médiane de 3 runs) :
   le calcul donne 2 itinéraires ; le lien partagé (y compris sans slash) relance le calcul automatiquement ; `/legal/` OK ; aucune erreur.
 - Lint : 4 erreurs, toutes préexistantes (5 avant ; une erreur d'`App.tsx` a disparu avec la réécriture).
 - Hors de portée : TTL de cache de 10 min (GitHub Pages), format des tuiles (CARTO), CSS bloquant (13 KiB).
+
+---
+
+# Migration GitHub Pages → Cloudflare Workers (2026-12-05)
+
+- [x] `public/_headers` (cache 1 an pour `/assets/*`), `wrangler.jsonc` (assets, trailing slash, 404), `_redirects` 301 généré au build
+- [x] DNS chez Cloudflare (NS OVH remplacés), domaines personnalisés `wheretomeet.app` et `www` sur le Worker, Redirect Rule `www` → apex (301)
+- [x] Vérifié en prod : servi par le Worker, cache OK, 301 OK, carte, calcul, API (CARTO, LocationIQ, Places, Umami) en 200, liens partagés OK
+- [x] Nettoyage : suppression du workflow GitHub Pages et de `public/CNAME` ; domaines déclarés dans `wrangler.jsonc` ; hébergeur mis à jour dans les mentions légales (LCEN) ; README
+- [ ] Toi : désactiver GitHub Pages (Settings → Pages) ; resoumettre le sitemap dans Search Console ; supprimer `*.workers.dev` des domaines autorisés des clés API si ajouté
+- [ ] Optionnel : supprimer le CNAME `ftp` et le TXT `1|www.wheretomeet.app` (restes OVH) ; ajouter un TXT `_dmarc` `v=DMARC1; p=none;`
+
+## Leçon
+- Avant de dire « c'est bon » après un changement DNS, vérifier **en contournant le cache DNS local** (`curl --resolve` vers l'IP Cloudflare) et l'**origine réelle** (en-tête `x-github-request-id`). Le cache local a masqué l'état réel pendant la bascule.

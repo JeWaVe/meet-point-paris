@@ -41,7 +41,7 @@ function cityHints(manifest: Manifest, slug: string): string[] {
 }
 
 // Inject SEO head tags + crawlable static content (home page) into index.html,
-// then at build time emit {slug}/index.html for each SPA route (so GitHub Pages
+// then at build time emit {slug}/index.html for each SPA route (so the static host
 // serves 200 with page-specific SEO and preload hints), plus sitemap.xml, llms.txt
 // and _redirects (Cloudflare).
 function seoPages(): Plugin {

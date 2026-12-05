@@ -41,9 +41,9 @@ export default function LegalNotice({ onBack }: { onBack: () => void }) {
         <section className="mb-8">
           <h2 className="text-xl font-semibold text-indigo-400 mb-3">{t.legalHost}</h2>
           <div className="text-gray-300 space-y-1 text-sm">
-            <p><strong>GitHub Pages</strong> — GitHub, Inc.</p>
-            <p>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA</p>
-            <p>Microsoft Corporation</p>
+            <p><strong>Cloudflare Workers</strong> — Cloudflare, Inc.</p>
+            <p>101 Townsend Street, San Francisco, CA 94107, USA</p>
+            <p><a href="https://www.cloudflare.com" className="text-indigo-400 hover:underline">www.cloudflare.com</a></p>
           </div>
         </section>
 

@@ -1,8 +1,8 @@
 // Build-time rendering of SEO markup (head tags, JSON-LD, crawlable static body,
 // sitemap.xml, llms.txt). Used only by vite.config.ts.
 //
-// URLs always end with "/": GitHub Pages serves each route as a folder and
-// 301-redirects "/paris" to "/paris/", so "/paris/" is the canonical form.
+// URLs always end with "/": each route is served as a folder (paris/index.html)
+// and "/paris" 301-redirects to "/paris/" (see redirectsFile), so "/paris/" is canonical.
 
 import {
   SITE_URL, SITE_NAME, HOME_TITLE, HOME_DESCRIPTION, LEGAL_TITLE, citySeo,
@@ -409,7 +409,6 @@ export function renderPage(html: string, p: PageSeo, extraHead: string[] = []): 
 /**
  * Permanent redirects /slug → /slug/ (Cloudflare's own trailing-slash handling
  * uses 307, which search engines treat as temporary and keep the old URL indexed).
- * Ignored by GitHub Pages, which already answers 301.
  */
 export function redirectsFile(): string {
   return allPages()

@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <title>WhereToMeet</title>
     <script>
-      // GitHub Pages SPA redirect: preserve path and hash for client-side routing
+      // SPA fallback for unknown paths (wrangler.jsonc: not_found_handling = 404-page):
+      // preserve path and hash for client-side routing
       var path = window.location.pathname + window.location.search + window.location.hash;
       window.location.replace('/' + '?redirect=' + encodeURIComponent(path));
     </script>

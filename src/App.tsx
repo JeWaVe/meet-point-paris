@@ -15,7 +15,7 @@ const CityView = lazy(loadCityView);
 const LegalNotice = lazy(() => import('./components/LegalNotice'));
 
 function parseRoute(): { slug: string | null } {
-  // Handle GitHub Pages 404.html SPA redirect
+  // Handle the 404.html SPA redirect
   const params = new URLSearchParams(window.location.search);
   const redirect = params.get('redirect');
   if (redirect) {

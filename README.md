@@ -22,7 +22,7 @@ Each city has its own lazy-loaded data bundle (stations, lines, GTFS times), so 
 
 ## Features
 
-- **Multi-city support** — Landing page with city picker, path-based routing (`/paris/`, `/toulouse/`, `/lyon/`, `/london/`, `/berlin/`, `/new-york/`; trailing slash is canonical since GitHub Pages 301-redirects `/paris` to `/paris/`)
+- **Multi-city support** — Landing page with city picker, path-based routing (`/paris/`, `/toulouse/`, `/lyon/`, `/london/`, `/berlin/`, `/new-york/`; trailing slash is canonical: `/paris` 301-redirects to `/paris/`)
 - **Interactive map** — Click on the map or search addresses to add departure points
 - **Real GTFS travel times** — Inter-station times and transfer durations extracted from official GTFS datasets, with realistic dwell time, boarding penalty, and transfer wait times
 - **Line-aware routing** — Expanded graph where each node is a (station, line) pair, so line switches at shared stations incur a realistic transfer cost. Precomputed all-pairs shortest paths with spatial index for fast nearest-station lookup
@@ -97,7 +97,16 @@ npm run build
 npm run preview
 ```
 
-The build also generates SEO assets from `src/seo/` (see the `seo-pages` plugin in `vite.config.ts`): per-route `dist/{slug}/index.html` with page-specific meta tags, JSON-LD (WebSite, WebApplication, BreadcrumbList, FAQPage) and crawlable static content (replaced by React on mount), plus `dist/sitemap.xml` and `dist/llms.txt`.
+The build also generates SEO assets from `src/seo/` (see the `seo-pages` plugin in `vite.config.ts`): per-route `dist/{slug}/index.html` with page-specific meta tags, JSON-LD (WebSite, WebApplication, BreadcrumbList, FAQPage) and crawlable static content (replaced by React on mount), plus `dist/sitemap.xml`, `dist/llms.txt` and `dist/_redirects`.
+
+## Deployment
+
+Hosted on **Cloudflare Workers** (static assets), configured in `wrangler.jsonc`:
+
+- Every push to `main` is built and deployed by Cloudflare Workers Builds (`npm run build`, then `npx wrangler deploy`). The `VITE_*` API keys are **build** variables set in the Cloudflare dashboard (Worker → Settings → Build).
+- Custom domains `wheretomeet.app` and `www.wheretomeet.app` are declared in `wrangler.jsonc`; `www` → apex is a 301 Redirect Rule on the Cloudflare zone.
+- `public/_headers`: hashed `/assets/*` are cached for 1 year (`immutable`), HTML is revalidated on each visit.
+- `dist/_redirects` (generated): permanent 301 `/slug` → `/slug/` (canonical URLs end with `/`).
 
 ## Project structure
 
