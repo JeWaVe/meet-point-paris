@@ -1,0 +1,15 @@
+// Cloudflare Workers static-assets deployment (built by Cloudflare from this repo:
+// build command `npm run build`, deploy command `npx wrangler deploy`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wheretomeet",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /london → 308 to /london/, which serves london/index.html (same as GitHub Pages;
+    // /london/ is the canonical URL used in the sitemap and <link rel="canonical">)
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths serve 404.html (status 404), which redirects into the SPA
+    "not_found_handling": "404-page"
+  }
+}

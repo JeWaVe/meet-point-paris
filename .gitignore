@@ -26,3 +26,4 @@ scripts/generate-video.mjs
 *.njsproj
 *.sln
 *.sw?
+.wrangler/
