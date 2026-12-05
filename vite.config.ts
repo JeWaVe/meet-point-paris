@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { join } from 'path'
-import { allPages, homePage, llmsTxt, renderPage, sitemapXml } from './src/seo/render'
+import { allPages, homePage, llmsTxt, redirectsFile, renderPage, sitemapXml } from './src/seo/render'
 
 type Manifest = Record<string, { file: string; imports?: string[] }>
 
@@ -42,7 +42,8 @@ function cityHints(manifest: Manifest, slug: string): string[] {
 
 // Inject SEO head tags + crawlable static content (home page) into index.html,
 // then at build time emit {slug}/index.html for each SPA route (so GitHub Pages
-// serves 200 with page-specific SEO and preload hints), plus sitemap.xml and llms.txt.
+// serves 200 with page-specific SEO and preload hints), plus sitemap.xml, llms.txt
+// and _redirects (Cloudflare).
 function seoPages(): Plugin {
   return {
     name: 'seo-pages',
@@ -65,6 +66,7 @@ function seoPages(): Plugin {
       const today = new Date().toISOString().slice(0, 10)
       writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(today))
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt())
+      writeFileSync(join(outDir, '_redirects'), redirectsFile())
     },
   }
 }

@@ -404,6 +404,20 @@ export function renderPage(html: string, p: PageSeo, extraHead: string[] = []): 
     .replace(BODY_RE, () => `<!--seo:body-->${p.body}<!--/seo:body-->`);
 }
 
+// ---------- _redirects (Cloudflare) ----------
+
+/**
+ * Permanent redirects /slug → /slug/ (Cloudflare's own trailing-slash handling
+ * uses 307, which search engines treat as temporary and keep the old URL indexed).
+ * Ignored by GitHub Pages, which already answers 301.
+ */
+export function redirectsFile(): string {
+  return allPages()
+    .filter(p => p.slug)
+    .map(p => `/${p.slug} /${p.slug}/ 301`)
+    .join('\n') + '\n';
+}
+
 // ---------- sitemap.xml / llms.txt ----------
 
 export function sitemapXml(lastmod: string): string {
