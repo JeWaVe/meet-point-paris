@@ -64,7 +64,7 @@ export default function LandingPage({ onSelectCity, onLegal }: Props) {
       {/* City grid */}
       <main className="flex-1 flex items-start justify-center px-4 pb-12">
         <div className="w-full max-w-2xl">
-          <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4 px-1">
+          <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-4 px-1">
             {t.chooseCity}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -79,7 +79,7 @@ export default function LandingPage({ onSelectCity, onLegal }: Props) {
                     <h3 className="text-xl font-semibold group-hover:text-indigo-400 transition-colors">
                       {cityNameKeys[city.slug] ? tt[cityNameKeys[city.slug]] : city.name}
                     </h3>
-                    <p className="text-gray-500 text-sm mt-0.5">{
+                    <p className="text-gray-400 text-sm mt-0.5">{
                       tt[countryKeys[city.country]] || city.country
                     }</p>
                   </div>
@@ -103,14 +103,14 @@ export default function LandingPage({ onSelectCity, onLegal }: Props) {
             <div className="bg-gray-900/40 border border-gray-800/50 border-dashed rounded-xl p-6 text-left">
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-600">
+                  <h3 className="text-xl font-semibold text-gray-400">
                     {t.comingSoon}
                   </h3>
-                  <p className="text-gray-700 text-sm mt-0.5">{t.moreCities}</p>
+                  <p className="text-gray-400 text-sm mt-0.5">{t.moreCities}</p>
                 </div>
                 <span className="text-2xl opacity-30">🏙️</span>
               </div>
-              <p className={`text-gray-700 text-sm mt-3 transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'}`}>
+              <p className={`text-gray-400 text-sm mt-3 transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'}`}>
                 {comingCities[cityIndex]}, {comingCities[(cityIndex + 1) % comingCities.length]}...
               </p>
             </div>
@@ -119,12 +119,12 @@ export default function LandingPage({ onSelectCity, onLegal }: Props) {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 text-center text-gray-600 text-sm flex items-center justify-center gap-4">
-        <a href="https://github.com/JeWaVe/meet-point-paris" target="_blank" rel="noopener noreferrer" className="hover:text-gray-400 transition-colors">
+      <footer className="py-6 text-center text-gray-400 text-sm flex items-center justify-center gap-4">
+        <a href="https://github.com/JeWaVe/meet-point-paris" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
           GitHub
         </a>
         <span>·</span>
-        <a href="/legal" onClick={(e) => { e.preventDefault(); onLegal(); }} className="hover:text-gray-400 transition-colors cursor-pointer">
+        <a href="/legal/" onClick={(e) => { e.preventDefault(); onLegal(); }} className="hover:text-white transition-colors cursor-pointer">
           {t.legalNotice}
         </a>
       </footer>

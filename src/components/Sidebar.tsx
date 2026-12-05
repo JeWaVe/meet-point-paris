@@ -99,9 +99,11 @@ export default function Sidebar({
         <div className="md:hidden flex items-center justify-between px-4 pt-3 pb-1">
           <button
             onClick={onToggle}
+            aria-label={t.hidePanel}
+            title={t.hidePanel}
             className="text-slate-400 active:text-white transition-colors p-1 rounded"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -394,7 +396,7 @@ export default function Sidebar({
               <span>·</span>
               <a href="https://github.com/JeWaVe/meet-point-paris" target="_blank" rel="noopener noreferrer" className="hover:text-slate-300 transition-colors">GitHub</a>
               <span>·</span>
-              <a href="/legal" onClick={(e) => { e.preventDefault(); onLegal(); }} className="hover:text-slate-300 transition-colors cursor-pointer">{t.legalNotice}</a>
+              <a href="/legal/" onClick={(e) => { e.preventDefault(); onLegal(); }} className="hover:text-slate-300 transition-colors cursor-pointer">{t.legalNotice}</a>
             </div>
           </div>
 
