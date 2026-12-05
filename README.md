@@ -71,6 +71,7 @@ node scripts/build-gtfs-data.mjs paris    # or toulouse, marseille, lyon, berlin
 3. Create `src/data/cities/{slug}/gtfs-times.ts` (empty or generated from GTFS)
 4. Add the city to `src/data/cities/index.ts` (center, bounds, zoom, async loader)
 5. Optionally add GTFS config to `scripts/gtfs-config.mjs`
+6. Add the city's SEO entry to `src/seo/data.ts` (title, description, networks): its static page, sitemap entry and `llms.txt` line are generated at build
 
 ## Tech stack
 
@@ -96,6 +97,8 @@ npm run build
 npm run preview
 ```
 
+The build also generates SEO assets from `src/seo/` (see the `seo-pages` plugin in `vite.config.ts`): per-route `dist/{slug}/index.html` with page-specific meta tags, JSON-LD (WebSite, WebApplication, BreadcrumbList, FAQPage) and crawlable static content (replaced by React on mount), plus `dist/sitemap.xml` and `dist/llms.txt`.
+
 ## Project structure
 
 ```
@@ -112,6 +115,9 @@ src/
   i18n/
     translations.ts              # All UI strings in 5 languages
     context.tsx                  # React context + useI18n hook
+  seo/
+    data.ts                      # SEO source of truth: titles, descriptions, networks per city
+    render.ts                    # Build-time head/JSON-LD/static content, sitemap.xml, llms.txt
   data/
     types.ts                     # Shared interfaces (Station, Connection, LineDefinition)
     cities/

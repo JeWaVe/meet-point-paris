@@ -2,127 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>WhereToMeet — Find the ideal meeting point using public transit</title>
-    <meta name="description" content="Find the optimal meeting point using public transit in Paris, Toulouse, Marseille, Lyon, London, Berlin, and New York. Add departure addresses and find the fairest place to meet. Metro, RER, tram, Underground, U-Bahn, S-Bahn, funicular, cable car, and bike. Available in French, English, German, Italian, and Spanish." />
-    <link rel="canonical" href="https://wheretomeet.app/" />
-    <meta name="keywords" content="meeting point, point de rencontre, Treffpunkt, punto de encuentro, punto di incontro, Paris, Toulouse, Marseille, Lyon, London, Berlin, New York, NYC, Subway, U-Bahn, S-Bahn, public transit, transports en commun, metro, RER, tram, funiculaire, Underground, Tube, bike, optimal" />
-    <meta name="robots" content="index, follow" />
-    <link rel="alternate" hreflang="en" href="https://wheretomeet.app/" />
-    <link rel="alternate" hreflang="fr" href="https://wheretomeet.app/" />
-    <link rel="alternate" hreflang="de" href="https://wheretomeet.app/" />
-    <link rel="alternate" hreflang="it" href="https://wheretomeet.app/" />
-    <link rel="alternate" hreflang="es" href="https://wheretomeet.app/" />
-    <link rel="alternate" hreflang="x-default" href="https://wheretomeet.app/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="WhereToMeet" />
-    <meta property="og:title" content="WhereToMeet — Find the ideal meeting point using public transit" />
-    <meta property="og:description" content="Find the optimal meeting point using public transit in Paris, Toulouse, Marseille, Lyon, London, Berlin, and New York. Restaurants and bars nearby." />
-    <meta property="og:image" content="https://wheretomeet.app/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://wheretomeet.app/" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fr_FR" />
-    <meta property="og:locale:alternate" content="de_DE" />
-    <meta property="og:locale:alternate" content="it_IT" />
-    <meta property="og:locale:alternate" content="es_ES" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WhereToMeet — Find the ideal meeting point using public transit" />
-    <meta name="twitter:description" content="Optimal meeting point using public transit in Paris, Toulouse, Marseille, Lyon, London, Berlin, and New York. Metro, Underground, U-Bahn, S-Bahn, tram, funicular, bike." />
-    <meta name="twitter:image" content="https://wheretomeet.app/og-image.png" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "WhereToMeet",
-      "url": "https://wheretomeet.app/",
-      "description": "Find the optimal meeting point using public transit in Paris, Toulouse, Marseille, Lyon, London, Berlin, and New York. Metro, RER, tram, funicular, Underground, U-Bahn, S-Bahn, cable car, and bike.",
-      "applicationCategory": "TravelApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "EUR"
-      },
-      "browserRequirements": "Requires JavaScript",
-      "availableLanguage": ["fr", "en", "de", "it", "es"],
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Paris",
-          "sameAs": "https://www.wikidata.org/wiki/Q90"
-        },
-        {
-          "@type": "City",
-          "name": "Toulouse",
-          "sameAs": "https://www.wikidata.org/wiki/Q7880"
-        },
-        {
-          "@type": "City",
-          "name": "Marseille",
-          "sameAs": "https://www.wikidata.org/wiki/Q2619"
-        },
-        {
-          "@type": "City",
-          "name": "Lyon",
-          "sameAs": "https://www.wikidata.org/wiki/Q456"
-        },
-        {
-          "@type": "City",
-          "name": "London",
-          "sameAs": "https://www.wikidata.org/wiki/Q84"
-        },
-        {
-          "@type": "City",
-          "name": "Berlin",
-          "sameAs": "https://www.wikidata.org/wiki/Q64"
-        },
-        {
-          "@type": "City",
-          "name": "New York City",
-          "sameAs": "https://www.wikidata.org/wiki/Q60"
-        }
-      ]
-    }
-    </script>
+    <meta name="theme-color" content="#030712" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- SEO tags are generated per page from src/seo (see vite.config.ts) -->
+    <!--seo:head--><!--/seo:head-->
 
     <!-- Analytics (Umami - cookie-free, GDPR compliant) -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="fa610cf1-449d-4e1b-bbee-c247144d37a6"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <div style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
-        <h1>WhereToMeet — Find the ideal meeting point using public transit</h1>
-        <p>WhereToMeet finds the optimal meeting point using public transit in your city. Available in French, English, German, Italian, and Spanish.</p>
-        <h2>How it works</h2>
-        <ol>
-          <li>Choose your city: Paris, Toulouse, Marseille, Lyon, London, Berlin, or New York</li>
-          <li>Add 2 or more departure addresses (search or click on the map)</li>
-          <li>Toggle bike mode for each participant if needed</li>
-          <li>Click "Find meeting point"</li>
-          <li>Discover the optimal location with nearby restaurants, cafés, and bars</li>
-        </ol>
-        <h2>Covered networks</h2>
-        <p><strong>Paris:</strong> Metro (lines 1–14, 3bis, 7bis), RER (A–E), Tram (T1–T13) — 750+ stations.</p>
-        <p><strong>Toulouse:</strong> Metro (A, B), Tram (T1), Cable car (Téléo) — 66 stations.</p>
-        <p><strong>Marseille:</strong> Metro (M1, M2), Tram (T1, T2, T3) — 68 stations.</p>
-        <p><strong>Lyon:</strong> Metro (A, B, C, D), Tram (T1–T7), Funicular (F1, F2) — 170+ stations.</p>
-        <p><strong>London:</strong> Underground (Tube) — 11 lines, 266 stations.</p>
-        <p><strong>Berlin:</strong> U-Bahn (9 lines) + S-Bahn (15 lines) — 270+ stations.</p>
-        <p><strong>New York:</strong> Subway — 23 lines, 424 stations.</p>
-        <p>Real travel times from official GTFS data.</p>
-        <p><strong>JavaScript is required to use this application.</strong></p>
-      </div>
-    </noscript>
+    <!-- Crawlable static content (generated from src/seo), replaced by React on mount -->
+    <div id="root"><!--seo:body--><!--/seo:body--></div>
+    <noscript><p style="text-align:center;padding:1em">JavaScript is required to use WhereToMeet.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

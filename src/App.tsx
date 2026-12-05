@@ -6,6 +6,7 @@ import { TransitGraph } from './utils/transitGraph';
 import { getCityBySlug } from './data/cities';
 import type { CityDef } from './data/cities';
 import { useI18n } from './i18n/context';
+import { pageTitle } from './seo/data';
 
 const DEFAULT_CITY = 'paris';
 
@@ -81,6 +82,11 @@ function App() {
     setShowLegal(true);
     history.pushState(null, '', '/legal');
   }, []);
+
+  // Keep the tab title in sync with client-side navigation
+  useEffect(() => {
+    document.title = pageTitle(showLegal ? 'legal' : city?.slug ?? null);
+  }, [showLegal, city]);
 
   // Handle browser back/forward
   useEffect(() => {
